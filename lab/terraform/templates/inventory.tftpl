@@ -1,0 +1,13 @@
+[web]
+%{ for nome, h in hosts ~}
+%{ if h.grupo == "web" ~}
+${nome} ansible_host=127.0.0.1 ansible_port=${h.porta_ssh} ansible_user=aluno ansible_ssh_private_key_file=~/.ssh/iac_lab
+%{ endif ~}
+%{ endfor ~}
+
+[db]
+%{ for nome, h in hosts ~}
+%{ if h.grupo == "db" ~}
+${nome} ansible_host=127.0.0.1 ansible_port=${h.porta_ssh} ansible_user=aluno ansible_ssh_private_key_file=~/.ssh/iac_lab
+%{ endif ~}
+%{ endfor ~}
